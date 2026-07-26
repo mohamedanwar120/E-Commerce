@@ -1,0 +1,23 @@
+body{
+    background-image: url('/images/light-patten.svg');
+}
+
+@layer components{
+    .btn-main , .active-linK{
+        @apply bg-main hover:bg-hover disabled:cursor-not-allowed disabled:bg-light disabled:text-dark cursor-pointer duration-500 transition-colors rounded-2xl px-5 py-2 text-light
+    }
+}
+
+
+@layer components{
+    
+    .main-cart-hover{
+        @apply hover:shadow-main rounded-lg border-2 hover:border-main border-transparent duration-200 ;
+    }
+}
+@layer components{
+    
+    .main-input{
+        @apply hover:shadow-main rounded-lg   border-transparent duration-300  ;
+    }
+}

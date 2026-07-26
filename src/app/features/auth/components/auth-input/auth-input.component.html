@@ -1,0 +1,60 @@
+<div class="mb-3">
+  <div class="relatives">
+    <input
+      [type]="type"
+      [id]="id"
+      class="w-full rounded-t-lg border-0"
+      [disabled]="disabled"
+      (blur)="onTouched()"
+      (input)="value = $event.target.value; onChange(value)"
+      [value]="value"
+      [placeholder]="placeholder"
+      [class.border-red-500]="control?.touched && control?.getError('required')"
+      [class.border-red-500]="control?.touched && control?.getError('email')"
+      [class.border-red-500]="control?.touched && control?.getError('minlength')"
+      [class.border-red-500]="control?.touched && control?.getError('maxlength')"
+    />
+    <label [for]="id" class="">{{ label }}</label>
+  </div>
+  @if (control?.touched && control?.errors ||group?.errors) {
+    <div class="my-4">
+      <div
+        class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+        role="alert"
+      >
+        <svg-icon
+          src="/images/validation/validation-icon.svg"
+          [svgStyle]="{ 'width.px': 15 }"
+        ></svg-icon>
+
+        <span class="sr-only">Danger</span>
+        <div>
+          <span class="font-medium">Ensure that these requirements are met:</span>
+          <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+            @if (control?.getError('required')) {
+              <li>required</li>
+            }
+            @if (control?.getError('minlength')) {
+              <li>At least 5 characters</li>
+            }
+            @if (control?.getError('maxlength')) {
+              <li>maximum 20 characters</li>
+            } 
+            @if (control?.getError('email')) {
+              <li>email not valid</li>
+            }
+            @if (control?.getError('pattern') && type === 'password') {
+              <li>password not vaild</li>
+            }
+            @if (control?.getError('pattern') && type === 'tel') {
+              <li>phone not vaild</li>
+            }
+            @if (group?.getError('passwordMissMatch')) {
+                <li>Password not vaild</li>
+              }
+          </ul>
+        </div>
+      </div>
+    </div>
+  }
+</div>

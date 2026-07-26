@@ -1,0 +1,9 @@
+::ng-deep .ngx-pagination .current {
+    background-color: var(--color-main) !important;
+    border-radius:50% ;
+
+}
+:is( [type=search], textarea, select):focus {
+    --tw-ring-color: var(--color-white);
+    
+}
