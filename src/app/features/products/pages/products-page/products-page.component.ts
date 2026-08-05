@@ -37,7 +37,7 @@ export class ProductsPageComponent implements OnInit {
   allProducts =this.productsService.allProducts
 
   page=1
-  limit=20
+  limit=12
   searchText=''
 
   constructor(){
