@@ -14,7 +14,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
-    provideRouter(routes,withHashLocation()),
+    provideRouter(routes),
      provideClientHydration(withEventReplay(),withIncrementalHydration()),
     provideHttpClient(withFetch() , 
     withInterceptors([errorsInterceptor,tokenInterceptor,loadingSpinnerInterceptor])),
