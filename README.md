@@ -70,11 +70,11 @@ A modern and responsive E-Commerce web application built with **Angular 20**. Th
 
 ## 📸 Screenshots
 
-> Add screenshots of your application here.
+
 
 | Home | Products |
 |------|----------|
-| ![Home](screenshots/home.png) | ![Products](screenshots/products.png) |
+| ![Login](public/images/login.png) | ![Home](public/images/home.png) |
 
 ---
 
@@ -136,7 +136,7 @@ src/
 ```
 
 ---
-
+<!-- 
 ## ⚙️ Installation
 
 Clone the repository
@@ -177,7 +177,7 @@ http://localhost:4200
 ng build
 ```
 
----
+--- -->
 
 ## 🧰 Technologies
 
