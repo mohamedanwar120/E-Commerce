@@ -6,7 +6,7 @@ import { AsyncPipe, isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',
-  imports: [RouterLink,RouterLinkActive,AsyncPipe],
+  imports: [RouterLink,RouterLinkActive],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
@@ -14,7 +14,9 @@ export class NavbarComponent {
 
   private readonly authService =inject(AuthService)
   public readonly cartService =inject(CartService)
-   private readonly platformId = inject(PLATFORM_ID);
+  private readonly platform = inject(PLATFORM_ID);
+
+   numOfCartItems =this.cartService.numOfCartItems
 
   @Input() isLogin=false;
 
@@ -22,12 +24,10 @@ export class NavbarComponent {
     this.authService.logOut()
   }
 
-    ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) { 
-      this.cartService.gerCart();
+
+  ngOnInit():void{
+    if (this.isLogin && isPlatformBrowser(this.platform)) {
+      this.cartService.gerCart()
     }
   }
-  // ngOnInit():void{
-  //   this.cartService.gerCart()
-  // }
 }

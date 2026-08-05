@@ -1,11 +1,15 @@
 <div class="bg-white main-cart-hover h-full">
   <div class="border border-default rounded-lg h-full overflow-hidden">
     <a [routerLink]="['/details', prod._id, prod.slug]">
-      <img
-        class="lg:h-72 md:h-48 w-full object-contain"
-        [src]="prod.imageCover"
-        [alt]="prod.title"
-      />
+      <div >
+        <img
+        #currentImage
+        appImagePlaceHolder
+          class="lg:h-72 md:h-48 w-full object-contain"
+          [src]="prod.imageCover"
+          [alt]="prod.title"
+        />
+      </div>
     </a>
     <div class="p-4">
       <h2 class="text-2xl font-medium tracking-tight text-heading line-clamp-1">
@@ -19,14 +23,12 @@
         (click)="addToCart(prod._id)"
         class="btn-main inline-flex justify-center items-center w-full mb-2"
       >
-      @if(isLoading){
-        Adding ...
-        <i class="fas fa-spinner fa-spin mx-2"></i>
-
-      } @else{
-
-        Add to cart
-      }
+        @if (isLoading) {
+          Adding ...
+          <i class="fas fa-spinner fa-spin mx-2"></i>
+        } @else {
+          Add to cart
+        }
       </button>
 
       <div class="flex items-center justify-between">

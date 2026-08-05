@@ -32,7 +32,7 @@ export class paymentService extends BaseHttp {
             .subscribe({
                 next: (response) => {
                     this.router.navigateByUrl('/allorders');
-                    this.cartService.numOfCartItems.next(0)
+                    this.cartService.numOfCartItems.set(0)
                 }
             })
     }

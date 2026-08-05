@@ -1,84 +1,105 @@
 import { Routes } from '@angular/router';
-import { AuthLayoutComponent } from './core/layout/auth-layout/auth-layout.component';
-import { MainLayoutComponent } from './core/layout/main-layout/main-layout.component';
-import { AUTH_ROUTES } from './features/auth/auth.routes';
-import { HOME_ROUTES } from './features/home/home.routes';
-import { PRODUCTS_ROUTES } from './features/products/products.routes';
-import { Categories_ROUTES } from './features/categories/categories.routes';
-import { BRANDS_ROUTES } from './features/brands/brands.routes';
-import { ProductsDetailsComponent } from './features/products/pages/products-details/products-details.component';
 import { authGuard } from './core/guard/auth-guard';
 import { loggedGuard } from './core/guard/logged-guard';
-import { CART_ROUTES } from './features/cart/cart.routes';
-import { PAYMENT_ROUTES } from './features/payment/payment.routes';
-import { OREDRS_ROUTES } from './features/orders/orders.routes';
 
 export const routes: Routes = [
+  // Auth Layout
+  {
+    path: '',
+    canActivate: [loggedGuard],
+    loadComponent: () =>
+      import('./core/layout/auth-layout/auth-layout.component').then(
+        (m) => m.AuthLayoutComponent
+      ),
+    loadChildren: () =>
+      import('./features/auth/auth.routes').then((m) => m.AUTH_ROUTES),
+  },
 
+  // Main Layout
+  {
+    path: '',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./core/layout/main-layout/main-layout.component').then(
+        (m) => m.MainLayoutComponent
+      ),
+    children: [
+      {
+        path: 'home',
+        loadChildren: () =>
+          import('./features/home/home.routes').then(
+            (m) => m.HOME_ROUTES
+          ),
+      },
+      {
+        path: 'products',
+        loadChildren: () =>
+          import('./features/products/products.routes').then(
+            (m) => m.PRODUCTS_ROUTES
+          ),
+      },
+      {
+        path: 'details/:id/:slug',
+        loadComponent: () =>
+          import(
+            './features/products/pages/products-details/products-details.component'
+          ).then((m) => m.ProductsDetailsComponent),
+      },
+      {
+        path: 'details/:id',
+        loadComponent: () =>
+          import(
+            './features/products/pages/products-details/products-details.component'
+          ).then((m) => m.ProductsDetailsComponent),
+      },
+      {
+        path: 'Categories',
+        loadChildren: () =>
+          import('./features/categories/categories.routes').then(
+            (m) => m.Categories_ROUTES
+          ),
+      },
+      {
+        path: 'brands',
+        loadChildren: () =>
+          import('./features/brands/brands.routes').then(
+            (m) => m.BRANDS_ROUTES
+          ),
+      },
+      {
+        path: 'Cart',
+        loadChildren: () =>
+          import('./features/cart/cart.routes').then(
+            (m) => m.CART_ROUTES
+          ),
+      },
+      {
+        path: 'payment/:cartId',
+        loadChildren: () =>
+          import('./features/payment/payment.routes').then(
+            (m) => m.PAYMENT_ROUTES
+          ),
+      },
+      {
+        path: 'allorders',
+        loadChildren: () =>
+          import('./features/orders/orders.routes').then(
+            (m) => m.OREDRS_ROUTES
+          ),
+      },
+    ],
+  },
 
-    //auth 
-
-    {
-        path: '',
-        component: AuthLayoutComponent,
-        canActivate:[loggedGuard],
-        children: AUTH_ROUTES
-    },
-
-    // user
-    {
-        path: '',
-        canActivate:[authGuard],
-        component: MainLayoutComponent,
-        children: [
-            {
-                path: 'home',
-                children: HOME_ROUTES
-            },
-            {
-                path: 'products',
-                children: PRODUCTS_ROUTES
-            },
-            {
-                path: 'details/:id/:slug',
-                component: ProductsDetailsComponent
-            },
-            {
-                path: 'details/:id',
-                component: ProductsDetailsComponent
-            },
-            {
-                path: 'Categories',
-                children: Categories_ROUTES
-            },
-            {
-                path: 'brands',
-                children: BRANDS_ROUTES
-            },
-            {
-                path: 'Cart',
-                children: CART_ROUTES
-            },
-            {
-                path: 'payment/:cartId',
-                children: PAYMENT_ROUTES
-            },
-            {
-                path: 'allorders',
-                children: OREDRS_ROUTES
-            },
-            
-        ]
-    },
-
-
-    // not-found
-    {
-        path: 'not-found',
-        loadComponent: () => import('./features/static-pages/not-found/not-found.component').then(m => m.NotFoundComponent)
-    },
-    {
-        path: '**',
-        redirectTo: 'not-found'
-    }
+  // Not Found
+  {
+    path: 'not-found',
+    loadComponent: () =>
+      import(
+        './features/static-pages/not-found/not-found.component'
+      ).then((m) => m.NotFoundComponent),
+  },
+  {
+    path: '**',
+    redirectTo: 'not-found',
+  },
 ];

@@ -5,7 +5,7 @@ export const Categories_ROUTES :Routes = [
 
     {
         path:'',
-        component:CategoriesPageComponent
+        loadComponent:()=> import('./pages/categories-page/categories-page.component').then((m) => m.CategoriesPageComponent)
     }
 
 ]

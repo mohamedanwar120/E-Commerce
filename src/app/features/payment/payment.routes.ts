@@ -5,6 +5,6 @@ export const PAYMENT_ROUTES: Routes =[
 
     {
         path:'',
-        component:PaymentPageComponent,
+        loadComponent:()=> import('./pages/payment-page/payment-page.component').then((m) =>m.PaymentPageComponent),
     }
 ]

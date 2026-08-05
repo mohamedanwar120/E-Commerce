@@ -1,3 +1,4 @@
+import { allProducts } from './../../interfaces/IAllProductsResponse';
 import { Component, inject, OnInit } from '@angular/core';
 import { CartProductsComponent } from "../../../products/components/cart-products/cart-products.component";
 import { SectionHeaderComponent } from "../../../../shared/components/section-header/section-header.component";
@@ -13,6 +14,8 @@ import { ProductsService } from '../../../products/services/products.service';
 export class HomeProductsComponent implements OnInit {
 
   public readonly productsService = inject(ProductsService)
+  
+  allProducts =this.productsService.allProducts
 
   ngOnInit(): void {
     this.GetAllProducts()

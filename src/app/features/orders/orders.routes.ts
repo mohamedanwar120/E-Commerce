@@ -5,6 +5,6 @@ export const OREDRS_ROUTES: Routes =[
 
     {
         path:'',
-        component:OrdersPageComponent,
+        loadComponent:()=> import('./pages/orders-page/orders-page.component').then((m)=>m.OrdersPageComponent),
     }
 ]

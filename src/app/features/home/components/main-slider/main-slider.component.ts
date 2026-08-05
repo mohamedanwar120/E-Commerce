@@ -10,7 +10,7 @@ import { CarouselModule, OwlOptions } from 'ngx-owl-carousel-o';
   styleUrl: './main-slider.component.css',
 })
 export class MainSliderComponent {
-
+ 
    customOptions: OwlOptions = {
     loop: true,
     mouseDrag: true,

@@ -1,5 +1,5 @@
 import { APP_APIS } from './../../../core/constants/App-apis';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { allProducts, IAllProductsResponse } from '../../home/interfaces/IAllProductsResponse';
 import { BaseHttp } from '../../../core/services/utilities/base-http.service';
 
@@ -9,7 +9,7 @@ import { BaseHttp } from '../../../core/services/utilities/base-http.service';
 })
 export class ProductsService  extends BaseHttp{
   
-  allProducts!:allProducts[];
+  allProducts = signal<allProducts[] | null>(null);
   productDetails!:allProducts;
   totalProducts=0
 
@@ -17,7 +17,7 @@ export class ProductsService  extends BaseHttp{
     this.http.get<IAllProductsResponse>
     ( APP_APIS.PRODUCTS.allProducts + `?page=${page}&limit=${limit}`).subscribe((response) => {
       
-      this.allProducts=response.data;
+      this.allProducts.set(response.data)
       this.totalProducts=response.results
     })
   }

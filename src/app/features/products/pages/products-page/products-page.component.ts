@@ -1,3 +1,4 @@
+import { allProducts } from './../../../home/interfaces/IAllProductsResponse';
 import { Component, inject, OnInit } from '@angular/core';
 import { CartProductsComponent } from '../../components/cart-products/cart-products.component';
 import { SectionHeaderComponent } from "../../../../shared/components/section-header/section-header.component";
@@ -27,10 +28,13 @@ export class ProductsPageComponent implements OnInit {
 
   public readonly productsService =inject(ProductsService)
 
+
   //include all the navigation control
   public readonly router =inject(Router)
   public readonly activatedRoute =inject(ActivatedRoute)
   public readonly viewportScroller =inject(ViewportScroller)
+
+  allProducts =this.productsService.allProducts
 
   page=1
   limit=20

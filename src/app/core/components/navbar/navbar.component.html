@@ -45,9 +45,9 @@
           <li>
             <a routerLink="/Cart" routerLinkActive="active-linK" class="block py-2 px-3 relative"
             >Cart 
-            @if(cartService.numOfCartItems | async){
+            @if(numOfCartItems() ){
               <div class="absolute inline-flex items-center justify-center w-6 h-6 text-xs font-bold text-white bg-danger border-2 border-buffer rounded-full -top-2 -end-2"
-              >{{cartService.numOfCartItems | async}}</div>
+              >{{numOfCartItems() }}</div>
             }
                 
 

@@ -6,10 +6,11 @@ import { ToastrService } from 'ngx-toastr';
 
 import { HttpErrorResponse } from '@angular/common/http';
 import {  ICartResponse } from '../../../cart/interfaces/ICartResponse';
+import { ImagePlaceHolderDirective } from '../../../../shared/directives/image-place-holder.directive';
 
 @Component({
   selector: 'app-cart-products',
-  imports: [RouterLink],
+  imports: [RouterLink,ImagePlaceHolderDirective],
   templateUrl: './cart-products.component.html',
   styleUrl: './cart-products.component.css',
 })
@@ -35,7 +36,7 @@ export class CartProductsComponent {
   }
 
   handelSuccessResponse(response: ICartResponse): void {
-    this.cartService.numOfCartItems.next(response.numOfCartItems)
+    this.cartService.numOfCartItems.set(response.numOfCartItems)
     this.isLoading = false
     this.toastrService.success('Product added Successfuly! <i class="fas fa-heart"></i>', undefined,
       { enableHtml: true, positionClass: 'toast-bottom-right' }
@@ -46,6 +47,8 @@ export class CartProductsComponent {
   handelErrorResponse(): void {
     this.toastrService.error('fail to add product');
   }
+
+  
 }
 
 

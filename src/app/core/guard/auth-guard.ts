@@ -13,8 +13,12 @@ export const authGuard: CanActivateFn = (route, state) => {
     const token = localStorage.getItem(STORED_KEYS.USER_TOKEN)
     if (token && authService.decodeToken(token)) {
       return true
-    }
+    }else{
+      return router.parseUrl('/login');
+    };
+  }else{
+    return true
   }
 
-  return router.parseUrl('/login');
+  
 }

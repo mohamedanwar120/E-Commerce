@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BaseHttp } from '../../../core/services/utilities/base-http.service';
 import { APP_APIS } from '../../../core/constants/App-apis';
 import { CartDetails ,ICartResponse} from '../interfaces/ICartResponse';
@@ -10,7 +10,7 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class CartService extends BaseHttp {
   userCart! :CartDetails;
-  numOfCartItems= new BehaviorSubject<number>(0);
+  numOfCartItems= signal(0);
 
   gerCart(){
     this.http.get<ICartResponse>(APP_APIS.CART.data ,
@@ -18,7 +18,7 @@ export class CartService extends BaseHttp {
     ).subscribe({
       next:response =>{
         this.userCart=response.data;
-        this.numOfCartItems.next(response.numOfCartItems);
+        this.numOfCartItems.set(response.numOfCartItems);
       },
       error: (error) => {},
     })
