@@ -36,6 +36,7 @@
     "@angular/router": "^20.3.0",
     "@angular/ssr": "^20.3.10",
     "@fortawesome/fontawesome-free": "^7.1.0",
+    "@netlify/angular-runtime": "^3.0.1",
     "@tailwindcss/postcss": "^4.1.17",
     "angular-svg-icon": "^19.1.1",
     "express": "^5.1.0",
