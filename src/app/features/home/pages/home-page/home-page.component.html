@@ -1,4 +1,9 @@
-<app-main-slider/>
-<app-categories-slider/>
+@defer (on idle; hydrate on idle) {
+    <app-main-slider/>
+} @placeholder {
+    <p>Data Loading ........</p>
+} @defer (on idle) {
+    <app-categories-slider/>
+}
 <app-home-products/>
 
