@@ -72,7 +72,7 @@ A modern and responsive E-Commerce web application built with **Angular 20**. Th
 
 
 
-| Home | Products |
+| login | Home |
 |------|----------|
 | ![Login](public/images/login.png) | ![Home](public/images/home.png) |
 
