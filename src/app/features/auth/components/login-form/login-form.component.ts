@@ -38,7 +38,7 @@ export class LoginFormComponent {
   initLoginForm(): void {
     this.loginForm = this.fb.group({
       email: ['routeC46@gmail.com'],
-      password: ['Ahmed@123']
+      password: ['Mo55322167']
     })
   }
 
