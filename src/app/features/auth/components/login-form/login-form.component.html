@@ -1,6 +1,6 @@
 
-<form [formGroup]="loginForm">
-  <div class="mt-10">
+<form [formGroup]="loginForm" >
+  <div class="mt-10 ">
     <!-- input failed -->
     <!-- email -->
      <app-auth-input 
@@ -18,7 +18,7 @@
 
     <!-- button -->
     <div class="my-10">
-      <button [disabled]="isLoading" (click)="sumitData()" class="btn-main w-full">
+      <button [disabled]="isLoading" (click)="sumitData()"  class="btn-main w-full">
         Login
 
         @if (isLoading) {
@@ -29,7 +29,7 @@
 
     <!-- success -->
     @if (successMessage) {
-      <div>
+      <div class="grid-cols-4">
         <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4" role="alert">
           <p class="font-bold">{{ successMessage }}</p>
           <p>You will redirected in {{ redirectCounter }} seconds</p>
